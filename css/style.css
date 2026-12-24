@@ -1,6 +1,7 @@
 * {
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
 }
 
 /******************
@@ -25,14 +26,17 @@ kbd {
 /******************
   Controls Styles
 ******************/
+.controls_container {
+  max-width: 806px;
+  width: 100%;
+  margin: 0 auto;
+  padding-top: 1rem;
+}
+
 .controls_content {
   border: 3px solid white;
   background-color: black;
-  display: none;
-  position: relative;
-  left: -150px;
-  top: 80px;
-  width: 450px;
+  width: 100%;
   padding: 1em;
 }
 
@@ -69,17 +73,6 @@ kbd {
   border: 3px solid white;
   padding: 0;
   margin: auto;
-  display: block;
-}
-
-.container {
-  width: 100px;
-  position: absolute;
-  cursor: pointer;
-  top: 0;
-  left: 565px;
-}
-.container:hover .controls_content {
   display: block;
 }
 

@@ -4,6 +4,7 @@
     var ball;
     var score1;
     var score2;
+    var startBtn;
 
     //Ball Velocity
     var ballVelX;
@@ -17,7 +18,7 @@
     var ballVelXTemp;
     var ballVelYTemp;
     var paused = false;
-    var gOver = false;
+    var gOver = false;    
 
     //Start game loop
     function start_Game(){
@@ -26,16 +27,79 @@
         ball = new game_Component(10, 10, "white", 385, 250);
         score1 = new game_Component("30px", "Press Start 2P", "white", 270, 45, "text");
         score2 = new game_Component("30px", "Press Start 2P", "white", 500, 45, "text");
-        game_Window.start();
+        startBtn = new menu_Button(205, 50, "Start Game", "white", "#D8D8D8", 295, 260);
+        game_Window.initialize();
         ballVelY = randomVel(-4, 4);
         ballVelX = randomVel(-4, 4);
+    }
+
+    function drawStartGameScreen(){
+        var ctx = game_Window.context;
+            ctx.lineWidth = 8;
+            ctx.strokeStyle = "white";
+            ctx.beginPath();
+            ctx.setLineDash([15, 10]);
+            ctx.moveTo(394, 0);
+            ctx.lineTo(394, 500);
+            ctx.stroke();
+            score1.text = player1score;
+            score1.update();
+            score2.text = player2score;
+            score2.update();
+            lPaddle.update();
+            rPaddle.update();
+            
+
+            //Draw "Start Game" window
+            ctx.fillStyle = "black";
+            ctx.fillRect(250, 150, 300, 200);
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = "white";
+            ctx.setLineDash([]);
+            ctx.strokeRect(250, 150, 300, 200);
+            ctx.font = "30px 'Press Start 2P'";
+            ctx.fillStyle = "white";
+            ctx.fillText("PONG.js", 295, 235);
+            startBtn.drawButton();
+
+            //Check for Start Game click
+            game_Window.canvas.addEventListener('click', handleStartClick);
+
+            //Check for Start button hover
+            game_Window.canvas.addEventListener('mousemove', handleStartHover);
+    }
+
+    function handleStartClick(e) {
+        const mousePos = getMousePos(game_Window.canvas, e);
+
+        if (!isInside(mousePos, startBtn)) return;
+
+        game_Window.canvas.removeEventListener("click", handleStartClick);
+        game_Window.canvas.removeEventListener("mousemove", handleStartHover);
+        game_Window.canvas.style.cursor = "default";
+
+        game_Window.start();
+    }
+
+    function handleStartHover(e) {
+        const mousePos = getMousePos(game_Window.canvas, e);
+        const hovered = isInside(mousePos, startBtn);
+
+        if (hovered !== startBtn.isHovered) {
+            startBtn.isHovered = hovered;
+            game_Window.canvas.style.cursor = hovered ? "pointer" : "default";
+            startBtn.drawButton();
+        }
     }
 
     //Game window object
     var game_Window = {
         canvas: document.getElementById("game_window"),
-        start: function() {
+        initialize: function() {
             this.context = this.canvas.getContext("2d");
+            drawStartGameScreen();
+        },
+        start: function() {            
             this.interval = setInterval(updateWindow, 15);
         },
         clear: function() {
@@ -54,6 +118,24 @@
         gameOver: function() {
             gOver = true;
         },
+        drawGameOver: function() {
+            let ctx = this.context;
+            ctx.fillStyle = "black";
+            ctx.fillRect(250, 150, 300, 200);
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = "white";
+            ctx.setLineDash([]);
+            ctx.strokeRect(250, 150, 300, 200);
+            ctx.font = "20px 'Press Start 2P'";
+            ctx.fillStyle = "white";
+            let gOverText = "";
+            if(player1score == 11){
+                gOverText = "Player 1 Wins";
+            }else if(player2score == 11){
+                gOverText = "Player 2 Wins";
+            }
+            ctx.fillText(gOverText, 270, 255);
+        },
         restart: function() {
             gOver = false;
             player1score = 0;
@@ -66,6 +148,36 @@
             ball.y = 250;
             ballVelY = randomVel(-4, 4);
             ballVelX = randomVel(-4, 4);
+        }
+    }
+
+    //Clickable menu button constructor
+    function menu_Button(width, height, text, color, hoverColor, x, y, isHovered ){
+        this.width = width;
+        this.height = height;
+        this.text = text;
+        this.color = color;
+        this.hoverColor = hoverColor;
+        this.x = x;
+        this.y = y;
+        this.isHovered = isHovered;
+
+        this.drawButton = function(){
+            ctx = game_Window.context;
+            // Draw background
+            ctx.fillStyle = this.isHovered ? this.hoverColor : this.color;
+            ctx.fillRect(this.x, this.y, this.width, this.height);
+
+            // Draw text
+            ctx.fillStyle = 'black';
+            ctx.font = "15px 'Press Start 2P'";
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(
+            this.text, 
+            this.x + this.width / 2, 
+            this.y + this.height / 2
+            );
         }
     }
 
@@ -138,22 +250,7 @@
     //Main game loop function
     var updateWindow = () => {
         if(gOver == true){
-            let ctx = game_Window.context;
-            ctx.fillStyle = "black";
-            ctx.fillRect(250, 150, 300, 200);
-            ctx.lineWidth = 3;
-            ctx.strokeStyle = "white";
-            ctx.setLineDash([]);
-            ctx.strokeRect(250, 150, 300, 200);
-            ctx.font = "20px 'Press Start 2P'";
-            ctx.fillStyle = "white";
-            let gOverText = "";
-            if(player1score == 11){
-                gOverText = "Player 1 Wins";
-            }else if(player2score == 11){
-                gOverText = "Player 2 Wins";
-            }
-            ctx.fillText(gOverText, 270, 255);
+            game_Window.drawGameOver();
         }else{
             if(ball.collideWith(rPaddle, "right")){
                 ballVelX = -ballVelX;
@@ -200,6 +297,21 @@
             ball.updatePos();
             ball.update();
         }
+    }
+
+    //Check if a point is inside a given rect on canvas
+    function isInside(pos, rect) {
+        return pos.x > rect.x && pos.x < rect.x + rect.width &&
+            pos.y < rect.y + rect.height && pos.y > rect.y;
+    }
+
+    //Check if mouse inside defined rect on canvas
+    function getMousePos(canvas, event) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+        x: event.clientX - rect.left,
+        y: event.clientY - rect.top
+        };
     }
 
     //Listen for a keypress or release
