@@ -213,12 +213,12 @@
             var top = 0;
             if(this.y > bottom){
                 this.y = bottom;
-                if(ball.y == game_Window.canvas.height - ball.height){
+                if(this === ball){
                     ballVelY = -ballVelY;
                 }
             }else if(this.y < top){
                 this.y = top;
-                if(ball.y == top){
+                if(this === ball){
                     ballVelY = -ballVelY;
                 }
             }
