@@ -19,6 +19,7 @@
     var ballVelYTemp;
     var paused = false;
     var gOver = false;    
+    var cpuOpponentEnabled = false;
 
     //Initialize game components and state
     function init_Game(){
@@ -28,20 +29,14 @@
         score1 = new game_Component("30px", "Press Start 2P", "white", 270, 45, "text");
         score2 = new game_Component("30px", "Press Start 2P", "white", 500, 45, "text");
         startBtn = new menu_Button(205, 50, "Start Game", "white", "#D8D8D8", 295, 260);
-        game_Window.initialize();
+        document.fonts.load('30px "Press Start 2P"').then(() => game_Window.initialize());
         ballVelY = randomVel(-4, 4);
         ballVelX = randomVel(-4, 4);
     }
 
     function drawStartGameScreen(){
         var ctx = game_Window.context;
-            ctx.lineWidth = 8;
-            ctx.strokeStyle = "white";
-            ctx.beginPath();
-            ctx.setLineDash([15, 10]);
-            ctx.moveTo(394, 0);
-            ctx.lineTo(394, 500);
-            ctx.stroke();
+            drawCenterLine();
             score1.text = player1score;
             score1.update();
             score2.text = player2score;
@@ -85,6 +80,18 @@
             game_Window.canvas.style.cursor = hovered ? "pointer" : "default";
             startBtn.drawButton();
         }
+    }
+
+    //Draw center line
+    function drawCenterLine(){
+        var ctx = game_Window.context;
+            ctx.lineWidth = 8;
+            ctx.strokeStyle = "white";
+            ctx.beginPath();
+            ctx.setLineDash([15, 10]);
+            ctx.moveTo(394, 0);
+            ctx.lineTo(394, 500);
+            ctx.stroke();
     }
 
     //Game window object
@@ -158,7 +165,7 @@
     }
 
     //Clickable menu button constructor
-    function menu_Button(width, height, text, color, hoverColor, x, y, isHovered ){
+    function menu_Button(width, height, text, color, hoverColor, x, y, isHovered){
         this.width = width;
         this.height = height;
         this.text = text;
@@ -285,26 +292,39 @@
                 game_Window.gameOver();
             }
             game_Window.clear();
-            var ctx = game_Window.context;
-            ctx.lineWidth = 8;
-            ctx.strokeStyle = "white";
-            ctx.beginPath();
-            ctx.setLineDash([15, 10]);
-            ctx.moveTo(394, 0);
-            ctx.lineTo(394, 500);
-            ctx.stroke();
+            drawCenterLine();
             score1.text = player1score;
             score1.update();
             score2.text = player2score;
             score2.update();
             lPaddle.updatePos();
             lPaddle.update();
+
+            if(cpuOpponentEnabled){
+                updateCpuPaddle();
+            }
+            
             rPaddle.updatePos();
             rPaddle.update();
             ball.x += ballVelX;
             ball.y += ballVelY;
             ball.updatePos();
             ball.update();
+        }
+    }
+
+    //Handle CPU paddle movement
+    function updateCpuPaddle() {
+        const ballCenter = ball.y + ball.height / 2;
+        const paddleCenter = rPaddle.y + rPaddle.height / 2;
+        const difference = ballCenter - paddleCenter;
+        const deadZone = 8;
+        const cpuSpeed = 2;
+
+        if (Math.abs(difference) < deadZone) {
+            rPaddle.velY = 0;
+        } else {
+            rPaddle.velY = Math.sign(difference) * cpuSpeed;
         }
     }
 
@@ -328,41 +348,63 @@
     window.addEventListener("keyup", checkKeyReleased);
 
     //Check which key is pressed and make changes accordingly
-    function checkKeyPressed(e){
-        if(!paused){
-            if(e.keyCode == 87){
-                lPaddle.velY = -4;
-            }else if(e.keyCode == 83){
-                lPaddle.velY = 4;
-            }else if(e.keyCode == 38){
-                e.preventDefault();
-                rPaddle.velY = -4;
-            }else if(e.keyCode == 40){
-                e.preventDefault();
-                rPaddle.velY = 4;
-            }else if(e.keyCode == 80){
-                paused = true;
-                game_Window.pause();
-            }
-        }else{
-            if(e.keyCode == 80){
-                paused = false;
-                game_Window.unpause();
-            }
-        }
+    function checkKeyPressed(e){        
+        const key = e.key;
 
-        if(gOver){
-            if(e.keyCode == 82){
+        if (gOver) {
+            if (key.toLowerCase() === "r") {
                 game_Window.restart();
             }
+            return;
+        }
+
+        switch (key) {
+            case "p":
+            case "P":
+                if(e.repeat) return;
+                if (paused) {
+                    paused = false;
+                    game_Window.unpause();
+                } else {
+                    paused = true;
+                    game_Window.pause();
+                }
+                break;
+
+            case "w":
+            case "W":
+                if (!paused) lPaddle.velY = -4;
+                break;
+
+            case "s":
+            case "S":
+                if (!paused) lPaddle.velY = 4;
+                break;
+
+            case "ArrowUp":
+                e.preventDefault();
+                if (!paused && !cpuOpponentEnabled) rPaddle.velY = -4;
+                break;
+
+            case "ArrowDown":
+                e.preventDefault();
+                if (!paused && !cpuOpponentEnabled) rPaddle.velY = 4;
+                break;
+
+            case "c":
+            case "C":
+                if(e.repeat) return;
+                cpuOpponentEnabled = !cpuOpponentEnabled;
+                rPaddle.velY = 0;
+                break;
         }
     }
 
-    //Check if key is released and set velocity value to 0
+    //Check if key is released and set paddle velocity value to 0
     function checkKeyReleased(e){
-        if(e.keyCode == 87 || e.keyCode == 83){
+        if(e.key.toLowerCase() === 'w' || e.key.toLowerCase() === 's'){
             lPaddle.velY = 0;
-        }else if(e.keyCode == 38 || e.keyCode == 40){
+        }else if(e.key == 'ArrowUp' || e.key == 'ArrowDown'){
             rPaddle.velY = 0;
         }
     }

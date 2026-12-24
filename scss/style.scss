@@ -50,15 +50,17 @@ kbd{
 .controls_paddles{
     display: flex;
     margin-bottom: 1em;
-
-    &--left{
-        margin-right: 1em;
-    }
+    gap: 1rem;
 
     &--title{
         margin-bottom: 1em;
         text-decoration: underline;
     }
+}
+
+.controls_settings{
+    display: flex;
+    gap:1rem;
 }
 
 .control{
