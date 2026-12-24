@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PONG.js portfolio artwork</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 35%,#252c41 0%,#111522 55%,#090c14 100%);color:#f1f3fb;font-family:Consolas,monospace}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:32px 32px}
+.card{position:relative;width:min(88vw,900px);padding:24px 30px 20px;background:#11141e;border:1px solid #444c67;border-radius:14px;box-shadow:0 28px 70px #0009,0 0 45px #6276dc20}
+header,footer{display:flex;align-items:center;justify-content:space-between}
+header{margin-bottom:18px}
+h1{margin:0;font-size:clamp(26px,4vw,48px);letter-spacing:-3px;line-height:1}
+.tag{font-size:12px;letter-spacing:2px;color:#aab9ff}
+.screen{background:#000;border:1px solid #505977;border-radius:5px;padding:6px;overflow:hidden}
+canvas{display:block;width:100%;height:auto}
+footer{margin-top:16px;font-size:12px;color:#a9b2cb;letter-spacing:1px}
+iframe{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<main class="card">
+<header><h1>PONG.js</h1><span class="tag">ARCADE GAME</span></header>
+<div class="screen"><canvas id="capture" width="800" height="500"></canvas></div>
+<footer><span>HTML CANVAS / JAVASCRIPT</span><span>LOCAL MULTIPLAYER</span></footer>
+</main>
+<iframe id="game" src="index.html" title="Game source"></iframe>
+<script>
+document.getElementById('game').addEventListener('load',function(){
+ const g=this.contentWindow;
+ g.clearInterval(g.game_Window.interval);
+ g.lPaddle.y=145;g.rPaddle.y=285;
+ g.ball.x=550;g.ball.y=210;g.ballVelX=0;g.ballVelY=0;
+ g.player1score=4;g.player2score=2;
+ g.updateWindow();
+ document.getElementById('capture').getContext('2d').drawImage(g.game_Window.canvas,0,0);
+});
+</script>
+</body>
+</html>

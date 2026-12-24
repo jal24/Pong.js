@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <title>PONG.js</title>
+</head>
+<body>
+    <h1 class="title">PONG.js</h1>
+    <canvas id="game_window" width="800" height="500"></canvas>
+    <div class="container">
+        <h2 class="title controls_btn">Controls</h2>
+        <div class="controls_content">
+            <div class="controls_paddles">
+                <div class="controls_paddles--left">
+                    <h3 class="controls_paddles--title">Left Paddle</h3>
+                    <div class="control">
+                        <kbd>W</kbd>
+                        <p class="control_description">Move Up</p>
+                    </div>
+                    <div class="control">
+                        <kbd>S</kbd>
+                        <p class="control_description">Move Down</p>
+                    </div>
+                </div>
+                <div class="controls_paddles--right">
+                    <h3 class="controls_paddles--title">Right Paddle</h3>
+                    <div class="control">
+                        <kbd>↑</kbd>
+                        <p class="control_description">Move Up</p>
+                    </div>
+                    <div class="control">
+                        <kbd>↓</kbd>
+                        <p class="control_description">Move Down</p>
+                    </div>
+                </div>
+            </div>
+            <hr/>
+            <div class="control">
+                <kbd>P</kbd>
+                <p class="control_description">Pause/Unpause</p>
+            </div>
+            <div class="control">
+                <kbd>R</kbd>
+                <p class="control_description">Restart Game</p>
+            </div>
+            
+            
+        </div>
+        
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

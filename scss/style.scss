@@ -1,0 +1,109 @@
+// CSS Reset
+*{
+    margin: 0;
+    padding: 0;
+}
+
+/******************
+    Body Styles
+******************/
+
+body{
+    background-color: black;
+    color: white;
+    font-family: 'Press Start 2P', cursive;
+}
+
+hr{
+    margin-bottom: 1em;
+}
+
+kbd{
+    border: 2px solid white;
+    color: white;
+    padding: 1em;
+}
+
+/******************
+  Controls Styles
+******************/
+
+.controls_content{
+    border: 3px solid white;
+    background-color: black;
+    display: none;
+    position: relative;
+    left: -150px;
+    top: 80px;
+    width: 450px;
+    padding: 1em;
+}
+
+.controls_btn{
+    margin-bottom: 1rem;
+}
+
+.controls_paddles{
+    display: flex;
+    margin-bottom: 1em;
+
+    &--left{
+        margin-right: 1em;
+    }
+
+    &--title{
+        margin-bottom: 1em;
+        text-decoration: underline;
+    }
+}
+
+.control{
+    display: flex;
+    justify-content: start;
+    padding: 0 0 1em 0;
+
+    &_description{
+        align-self: center;
+        padding-left: 1em;
+    }
+
+    &:last-of-type{
+        padding: 0;
+    }
+}
+
+#game_window{
+    border: 3px solid white;
+    padding: 0;
+    margin: auto;
+    display: block;
+}
+
+.container{
+    width: 100px;
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 565px;
+
+    &:hover .controls_content{
+        display: block;
+    }
+}
+
+/******************
+   Media Queries
+******************/
+
+@media screen and (max-width: 1025px) {
+    .controls_content{
+        left: -300px;
+    }
+}
+
+@media screen and (max-width: 825px) {
+    .controls_content{
+        left: -370px;
+    }
+}
+
