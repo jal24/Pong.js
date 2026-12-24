@@ -20,8 +20,8 @@
     var paused = false;
     var gOver = false;    
 
-    //Start game loop
-    function start_Game(){
+    //Initialize game components and state
+    function init_Game(){
         lPaddle = new game_Component(15, 50, "white", 10, 225);
         rPaddle = new game_Component(15, 50, "white", 775, 225);
         ball = new game_Component(10, 10, "white", 385, 250);
@@ -101,7 +101,7 @@
             this.context.clearRect(0, 0, this.canvas.width, this.canvas.height);
         },
         drawMenu: function(){
-            let ctx = this.context;
+            const ctx = this.context;
             ctx.fillStyle = "black";
             ctx.fillRect(250, 150, 300, 200);
             ctx.lineWidth = 3;
@@ -110,10 +110,16 @@
             ctx.strokeRect(250, 150, 300, 200);
         },
         pause: function() {
+            const ctx = this.context;
             ballVelXTemp = ballVelX;
             ballVelYTemp = ballVelY;
             ballVelX = 0; 
             ballVelY = 0;
+            this.drawMenu();
+            ctx.font = "20px 'Press Start 2P'";
+            ctx.textAlign = "left";
+            ctx.fillStyle = "white";
+            ctx.fillText("** Paused **", 280, 255);
         },
         unpause: function() {
             ballVelX = ballVelXTemp;
@@ -123,7 +129,7 @@
             gOver = true;
         },
         drawGameOver: function() {
-            let ctx = this.context;
+            const ctx = this.context;
             this.drawMenu();
             ctx.font = "20px 'Press Start 2P'";
             ctx.textAlign = "left";
@@ -195,6 +201,8 @@
             if(this.type == "text"){
                 ctx.font = this.width + ' "' + this.height + '"';
                 ctx.fillStyle = color;
+                ctx.textAlign = "left";
+                ctx.textBaseline = "bottom";
                 ctx.fillText(this.text, this.x, this.y);
             }else{  
                 ctx.fillStyle = color;
@@ -249,9 +257,10 @@
 
     //Main game loop function
     var updateWindow = () => {
-        if(gOver == true){
+        if(gOver){
             game_Window.drawGameOver();
-        }else{
+        }else if(!paused){
+
             if(ball.collideWith(rPaddle, "right")){
                 ballVelX = -ballVelX;
             }else if(ball.collideWith(lPaddle, "left")){
@@ -320,7 +329,7 @@
 
     //Check which key is pressed and make changes accordingly
     function checkKeyPressed(e){
-        if(paused == false){
+        if(!paused){
             if(e.keyCode == 87){
                 lPaddle.velY = -4;
             }else if(e.keyCode == 83){
@@ -342,7 +351,7 @@
             }
         }
 
-        if(gOver == true){
+        if(gOver){
             if(e.keyCode == 82){
                 game_Window.restart();
             }
@@ -365,4 +374,4 @@
         return randVel;
     }
 
-    start_Game();
+    init_Game();
