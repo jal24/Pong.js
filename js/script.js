@@ -51,12 +51,7 @@
             
 
             //Draw "Start Game" window
-            ctx.fillStyle = "black";
-            ctx.fillRect(250, 150, 300, 200);
-            ctx.lineWidth = 3;
-            ctx.strokeStyle = "white";
-            ctx.setLineDash([]);
-            ctx.strokeRect(250, 150, 300, 200);
+            game_Window.drawMenu();
             ctx.font = "30px 'Press Start 2P'";
             ctx.fillStyle = "white";
             ctx.fillText("PONG.js", 295, 235);
@@ -105,6 +100,15 @@
         clear: function() {
             this.context.clearRect(0, 0, this.canvas.width, this.canvas.height);
         },
+        drawMenu: function(){
+            let ctx = this.context;
+            ctx.fillStyle = "black";
+            ctx.fillRect(250, 150, 300, 200);
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = "white";
+            ctx.setLineDash([]);
+            ctx.strokeRect(250, 150, 300, 200);
+        },
         pause: function() {
             ballVelXTemp = ballVelX;
             ballVelYTemp = ballVelY;
@@ -120,13 +124,9 @@
         },
         drawGameOver: function() {
             let ctx = this.context;
-            ctx.fillStyle = "black";
-            ctx.fillRect(250, 150, 300, 200);
-            ctx.lineWidth = 3;
-            ctx.strokeStyle = "white";
-            ctx.setLineDash([]);
-            ctx.strokeRect(250, 150, 300, 200);
+            this.drawMenu();
             ctx.font = "20px 'Press Start 2P'";
+            ctx.textAlign = "left";
             ctx.fillStyle = "white";
             let gOverText = "";
             if(player1score == 11){
