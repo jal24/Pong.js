@@ -7,12 +7,21 @@
     <link rel="stylesheet" type="text/css" href="css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">   
+    <!-- Basic Icons -->
+    <link href="https://cdn.boxicons.com/fonts4/4.0.0/basic/regular/400/boxicons.css" rel="stylesheet">
+    <!-- Filled Icons -->
+    <link href="https://cdn.boxicons.com/fonts4/4.0.0/filled/regular/400/boxicons-filled.css" rel="stylesheet">
+    <!-- Brand Icons (the v3 font) -->
+    <link href="https://cdn.boxicons.com/3.0.8/fonts/brands/boxicons-brands.min.css" rel="stylesheet">
     <title>PONG.js</title>
 </head>
 <body>
     <h1 class="title">PONG.js</h1>
-    <canvas id="game_window" width="800" height="500"></canvas>
+    <canvas id="game_window" width="800" height="500">
+        
+    </canvas>
+    <i id="audio-icon" class="bxf bx-volume-full audio-icon" style="color: #FFFFFF;"></i>
     <div class="controls_container">
         <h2 class="controls_title">Controls</h2>
         <div class="controls_content">
@@ -56,6 +65,10 @@
                     <div class="control">
                         <kbd>R</kbd>
                         <p class="control_description">Restart Game</p>
+                    </div>
+                    <div class="control">
+                        <kbd>M</kbd>
+                        <p class="control_description">Toggle Sounds</p>
                     </div> 
                 </div>
                 
@@ -65,7 +78,11 @@
         </div>
         
     </div>
+    
+    <!-- Howler audio CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.4/howler.min.js" integrity="sha512-xi/RZRIF/S0hJ+yJJYuZ5yk6/8pCiRlEXZzoguSMl+vk2i3m6UjUO/WcZ11blRL/O+rnj94JRGwt/CHbc9+6EA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
+    <!-- PONG.js script -->
     <script src="js/script.js"></script>
 </body>
 </html>

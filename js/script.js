@@ -20,6 +20,24 @@
     var paused = false;
     var gOver = false;    
     var cpuOpponentEnabled = false;
+    var soundEnabled = true;
+
+    //Sounds
+    const paddleSound = new Howl({ src: ["audio/beep.wav"] });
+    const wallSound = new Howl({ src: ["audio/boop.wav"] });
+    const scoreSound = new Howl({ src: ["audio/score.wav"] });
+    const pauseSound = new Howl({ src: ["audio/pause.wav"]});
+    const gOverSound = new Howl({ src: ["audio/gameover.wav"]});
+
+    //Howler global volume
+    Howler.volume([0.2]);
+
+    //Sound API wrapper function
+    function playSound(sound){
+        if(soundEnabled){
+            sound.play();
+        }
+    }
 
     //Initialize game components and state
     function init_Game(){
@@ -68,6 +86,7 @@
         game_Window.canvas.removeEventListener("mousemove", handleStartHover);
         game_Window.canvas.style.cursor = "default";
 
+        playSound(paddleSound);
         game_Window.start();
     }
 
@@ -117,6 +136,7 @@
             ctx.strokeRect(250, 150, 300, 200);
         },
         pause: function() {
+            playSound(pauseSound);
             const ctx = this.context;
             ballVelXTemp = ballVelX;
             ballVelYTemp = ballVelY;
@@ -133,7 +153,7 @@
             ballVelY = ballVelYTemp;
         },
         gameOver: function() {
-            gOver = true;
+            gOver = true;            
         },
         drawGameOver: function() {
             const ctx = this.context;
@@ -230,11 +250,13 @@
                 this.y = bottom;
                 if(this === ball){
                     ballVelY = -ballVelY;
+                    playSound(wallSound);
                 }
             }else if(this.y < top){
                 this.y = top;
                 if(this === ball){
                     ballVelY = -ballVelY;
+                    playSound(wallSound);
                 }
             }
         }
@@ -269,18 +291,22 @@
         }else if(!paused){
 
             if(ball.collideWith(rPaddle, "right")){
+                playSound(paddleSound);
                 ballVelX = -ballVelX;
             }else if(ball.collideWith(lPaddle, "left")){
+                playSound(paddleSound);
                 ballVelX = -ballVelX;
             }
             //Check for player score
             if(ball.x < 0){
+                playSound(scoreSound);
                 player2score++;
                 ball.x = 385;
                 ball.y = 250;
                 ballVelY = randomVel(-4, 4);
                 ballVelX = randomVel(-4, 4);
             }else if(ball.x > 800){
+                playSound(scoreSound);
                 player1score++;
                 ball.x = 385;
                 ball.y = 250;
@@ -289,7 +315,8 @@
             }
             //Check for game over
             if(player1score == 11 || player2score == 11){
-                game_Window.gameOver();
+                playSound(gOverSound);
+                game_Window.gameOver();                
             }
             game_Window.clear();
             drawCenterLine();
@@ -350,6 +377,7 @@
     //Check which key is pressed and make changes accordingly
     function checkKeyPressed(e){        
         const key = e.key;
+        const ElAudioIcon = document.getElementById("audio-icon");
 
         if (gOver) {
             if (key.toLowerCase() === "r") {
@@ -397,7 +425,24 @@
                 cpuOpponentEnabled = !cpuOpponentEnabled;
                 rPaddle.velY = 0;
                 break;
+
+            case "m":
+            case "M":
+                if(e.repeat) return;
+                setSoundEnabled(!soundEnabled);
+                break;
         }
+    }
+
+    //Sound icon handler
+    const audioIcon = document.getElementById("audio-icon");
+
+    function setSoundEnabled(enabled) {
+        soundEnabled = enabled;
+        Howler.mute(!enabled);
+
+        audioIcon.classList.toggle("bx-volume-full", enabled);
+        audioIcon.classList.toggle("bx-volume-mute", !enabled);
     }
 
     //Check if key is released and set paddle velocity value to 0
